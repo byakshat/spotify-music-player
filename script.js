@@ -6,12 +6,12 @@ let gif=document.getElementById("gif");
 let progressbar=document.getElementById("progressbar");
 let currentsongname=document.getElementById("currentsongname")
 let songitems=Array.from(document.getElementsByClassName("songitem"));
-let songs=[{songName:"Let Me Love You",artist:"",filePath:"1.mp3",coverPath:"10.jpg"},
-{songName:"Cielo",artist:"Huma-Huma",filePath:"2.mp3",coverPath:"9.jpg"},
-{songName:"Amazing",artist:"",filePath:"3.mp3",coverPath:"8.jpg"},
-{songName:"Different Heaven & EH!DE",artist:"",filePath:"4.mp3",coverPath:"7.jpg"},
-{songName:"Heroes Tonight",artist:"Janji, Johnning",filePath:"5.mp3",coverPath:"6.jpg"},
-{songName:"The Man",artist:"",filePath:"8.mp3",coverPath:"3.jpg"}
+let songs=[{songName:"Let Me Love You",artist:"",filePath:"1.mp3",coverPath:"cover1.svg"},
+{songName:"Cielo",artist:"Huma-Huma",filePath:"2.mp3",coverPath:"cover2.svg"},
+{songName:"Amazing",artist:"",filePath:"3.mp3",coverPath:"cover3.svg"},
+{songName:"Different Heaven & EH!DE",artist:"",filePath:"4.mp3",coverPath:"cover4.svg"},
+{songName:"Heroes Tonight",artist:"Janji, Johnning",filePath:"5.mp3",coverPath:"cover5.svg"},
+{songName:"The Man",artist:"",filePath:"8.mp3",coverPath:"cover6.svg"}
 ]
 let playPath="M8 5v14l11-7z";
 let pausePath="M7 5h4v14H7zM13 5h4v14h-4z";
