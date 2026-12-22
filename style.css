@@ -1,145 +1,515 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
+:root{
+--green: #22e06b;
+--panel: #121212;
+--line: rgba(255,255,255,0.1);
+--muted: #b3b3b3;
+}
 *{
 margin: 0;
 padding: 0;
+box-sizing: border-box;
+}
+[hidden]{
+display: none !important;
 }
 body{
 background-color: black;
-}
-.logo img{
-width: 40px;
-height: auto;
-padding: 0 10px;
-}
-nav{
+color: white;
 font-family: "Poppins", sans-serif;
+height: 100vh;
+height: 100dvh;
+display: flex;
+flex-direction: column;
+gap: 8px;
+padding: 8px;
 }
-nav ul{
+button{
+font-family: inherit;
+background: none;
+border: 0;
+color: inherit;
+cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible{
+outline: 2px solid white;
+outline-offset: 2px;
+}
+
+/* top bar */
+nav{
 display: flex;
 align-items: center;
-background-color:black;
-color: white;
-list-style-type: none;
-height: 65px;
+gap: 14px;
+padding: 6px 10px;
 }
 .logo{
 display: flex;
 align-items: center;
-font-size: 1.10rem;
-font-weight: bolder;
+gap: 8px;
+font-size: 1.15rem;
+font-weight: 700;
 }
-nav ul li{
-padding: 0 10px;
-}
-.bottom{
-position: sticky;
-height: 125px;
-background-color: black;
-bottom:0;
+.tabs{
 display: flex;
-justify-content: center;
+gap: 6px;
+}
+.navbtn{
+font-size: 0.9rem;
+font-weight: 500;
+padding: 9px 18px;
+border-radius: 999px;
+background-color: #1f1f1f;
 color: white;
-padding: 20px;
-flex-direction: column;
-align-items: center;
+transition: background-color 0.2s ease;
 }
-.container{
-min-height: 55vh; 
-font-family: "Poppins", sans-serif;
-font-size: 11px;
-background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65));
-color: white;
-display: flex;
-margin: 23px  auto;
-width:60%;
-border-radius: 11px;
-background-image: url('headphones.jpg');
-background-position:right center;
-background-size: cover;
-
-
+.navbtn:hover{
+background-color: #2a2a2a;
 }
-#progressbar{
-width: 80vw;
-text-align: center;
-cursor: pointer;
-}
-.icons{
-display: flex;
-justify-content: center;
-align-items: center;
-margin-top: 10px;
-gap: 25px;
-}
-.icons svg{
-width: 50px;
-height: 50px;
-cursor: pointer;
-stroke: white;
-}
-.songitem img{
-width: 43px;
-margin:0 23px ;
-}
-.songitem{
-height: 50px;
-display: flex;
+.navbtn.active{
 background-color: white;
-width: 80%;
 color: black;
-margin: 12px 0;
-justify-content: space-between;
+}
+.searchbox{
+margin-left: auto;
+display: flex;
 align-items: center;
-border-radius: 34px;
-padding: 8px 15px;
-box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+gap: 10px;
+width: min(340px, 100%);
+padding: 0 16px;
+height: 44px;
+border-radius: 999px;
+background-color: #1f1f1f;
+color: var(--muted);
 }
-.songitem:hover{
-transform:scale(1.02);
-transition: 0.3s ease;
+.searchbox:focus-within{
+outline: 2px solid white;
+color: white;
 }
-.icons svg:hover{
-transform: scale(1.15);
-transition: 0.2s ease;
+#search{
+flex: 1;
+min-width: 0;
+background: none;
+border: 0;
+outline: 0;
+color: white;
+font-family: inherit;
+font-size: 0.9rem;
+}
+#search::placeholder{
+color: var(--muted);
 }
 
-.songlistplay{
+/* main panel, same headphones photo behind it */
+.container{
+flex: 1;
+min-height: 0;
+overflow-y: auto;
+border-radius: 12px;
+padding: 28px;
+background-color: var(--panel);
+background-image: linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.15) 100%), url('headphones.jpg');
+background-position: right center;
+background-size: cover;
+}
+.hero{
+max-width: 640px;
+}
+.label{
+font-size: 0.8rem;
+font-weight: 600;
+}
+.hero h1{
+font-size: clamp(2.2rem, 6vw, 4.5rem);
+font-weight: 800;
+line-height: 1.1;
+letter-spacing: -0.02em;
+margin: 6px 0 10px;
+}
+.hero p{
+font-size: 0.9rem;
+color: #e0e0e0;
+}
+#heroPlay{
+margin-top: 22px;
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background-color: var(--green);
+color: black;
 display: flex;
 align-items: center;
-gap: 7px;
+justify-content: center;
+box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+transition: transform 0.15s ease;
 }
-.timestamp{
-display: flex;
-line-height: 3;
-gap: 12px;
+#heroPlay:hover{
+transform: scale(1.06);
 }
-.hgi-play-circle-02{
-font-size: 20px;
+
+/* song list */
+.listhead,
+.songitem{
+display: grid;
+grid-template-columns: 28px 1fr auto;
+align-items: center;
+gap: 14px;
+max-width: 640px;
+padding: 8px 14px;
 }
-.timestamp i{
-cursor: pointer;
+.listhead{
+margin-top: 26px;
+color: var(--muted);
+font-size: 0.8rem;
+border-bottom: 1px solid var(--line);
+}
+.listhead span:first-child{
+text-align: center;
 }
 .songitemcontainer{
-margin-top: 74px;
+margin-top: 8px;
+}
+#emptyMsg{
+margin-top: 20px;
+padding: 0 14px;
+color: var(--muted);
+font-size: 0.9rem;
+}
+.songitem{
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.15s ease;
+}
+.songitem:hover{
+background-color: rgba(255,255,255,0.1);
+}
+.songitem.active{
+background-color: rgba(255,255,255,0.16);
+}
+.num{
+text-align: center;
+color: var(--muted);
+font-size: 0.9rem;
+}
+.songmain{
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
+}
+.songmain img{
+width: 44px;
+height: 44px;
+object-fit: cover;
+border-radius: 4px;
+flex-shrink: 0;
+}
+.names{
+display: flex;
+flex-direction: column;
+min-width: 0;
+}
+.songName,
+.artist,
+#currentsongname,
+#currentartist{
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.songName{
+font-size: 0.95rem;
+font-weight: 500;
+}
+.artist,
+#currentartist{
+font-size: 0.8rem;
+color: var(--muted);
+}
+.songitem.active .songName{
+color: var(--green);
+}
+.songend{
+display: flex;
+align-items: center;
+gap: 10px;
+color: var(--muted);
+}
+.timestamp{
+font-size: 0.85rem;
+min-width: 34px;
+text-align: right;
+}
+.songItemPlay,
+.likeBtn{
+display: flex;
+padding: 8px;
+border-radius: 50%;
+}
+.songItemPlay{
+color: white;
+}
+.likeBtn svg{
+fill: none;
+width: 20px;
+height: 20px;
+}
+.likeBtn:hover{
+color: white;
+}
+.likeBtn.liked{
+color: var(--green);
+}
+.likeBtn.liked svg{
+fill: currentColor;
+}
+
+/* small moving bars on the song that is playing */
+.eq{
+display: none;
+align-items: flex-end;
+justify-content: center;
+gap: 2px;
+height: 14px;
+}
+.eq i{
+width: 3px;
+height: 100%;
+background-color: var(--green);
+transform-origin: bottom;
+animation: bars 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2){
+animation-delay: -0.3s;
+}
+.eq i:nth-child(3){
+animation-delay: -0.6s;
+}
+@keyframes bars{
+0%, 100%{ transform: scaleY(0.3); }
+50%{ transform: scaleY(1); }
+}
+.songitem.playing .eq{
+display: flex;
+}
+.songitem.playing .n{
+display: none;
+}
+.songitem.active .n{
+color: var(--green);
+}
+
+/* player bar */
+.bottom{
+display: grid;
+grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+align-items: center;
+gap: 16px;
+padding: 8px 10px;
 }
 .songinfo{
-position: absolute;
-left: 10vw;
-font-family: "Poppins", sans-serif;
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
 }
-.songinfo img{
+#currentCover{
+width: 56px;
+height: 56px;
+object-fit: cover;
+border-radius: 6px;
+flex-shrink: 0;
+}
+#currentsongname{
+font-size: 0.9rem;
+font-weight: 500;
+}
+#gif{
+width: 34px;
+flex-shrink: 0;
 opacity: 0;
 transition: opacity 1s ease-in;
 }
+.center{
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+min-width: 0;
+}
+.icons{
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.small{
+display: flex;
+position: relative;
+padding: 9px;
+border-radius: 50%;
+color: var(--muted);
+transition: color 0.15s ease;
+}
+.small:hover{
+color: white;
+}
+.small svg{
+width: 20px;
+height: 20px;
+}
+.small.on{
+color: var(--green);
+}
+#masterPlay{
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background-color: white;
+color: black;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 6px;
+transition: transform 0.15s ease;
+}
+#masterPlay:hover{
+transform: scale(1.08);
+}
+#repeatOne{
+position: absolute;
+top: 1px;
+right: 2px;
+font-size: 0.6rem;
+font-weight: 700;
+}
+.progressrow{
+display: flex;
+align-items: center;
+gap: 10px;
+width: 100%;
+font-size: 0.75rem;
+color: var(--muted);
+}
+.progressrow span{
+min-width: 32px;
+text-align: center;
+}
+.volume{
+display: flex;
+align-items: center;
+justify-content: flex-end;
+gap: 4px;
+}
 
+/* sliders: --fill is set from script.js so the played part is coloured */
+input[type="range"]{
+-webkit-appearance: none;
+appearance: none;
+height: 14px;
+background: transparent;
+cursor: pointer;
+--fill: 0%;
+}
+#progressbar{
+flex: 1;
+min-width: 0;
+}
+#volumebar{
+width: 100px;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+height: 4px;
+border-radius: 2px;
+background: linear-gradient(90deg, white var(--fill), #4d4d4d var(--fill));
+}
+input[type="range"]:hover::-webkit-slider-runnable-track{
+background: linear-gradient(90deg, var(--green) var(--fill), #4d4d4d var(--fill));
+}
+input[type="range"]::-webkit-slider-thumb{
+-webkit-appearance: none;
+width: 12px;
+height: 12px;
+margin-top: -4px;
+border-radius: 50%;
+background-color: white;
+}
+input[type="range"]::-moz-range-track{
+height: 4px;
+border-radius: 2px;
+background-color: #4d4d4d;
+}
+input[type="range"]::-moz-range-progress{
+height: 4px;
+border-radius: 2px;
+background-color: white;
+}
+input[type="range"]::-moz-range-thumb{
+width: 12px;
+height: 12px;
+border: 0;
+border-radius: 50%;
+background-color: white;
+}
 
+@media (max-width: 800px){
+nav{
+flex-wrap: wrap;
+gap: 10px;
+padding: 4px 4px 0;
+}
+.tabs{
+margin-left: auto;
+}
+.searchbox{
+order: 3;
+width: 100%;
+margin-left: 0;
+}
+.container{
+padding: 20px 10px;
+background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.8)), url('headphones.jpg');
+background-position: center;
+}
+.hero{
+padding: 0 8px;
+}
+.listhead,
+.songitem{
+gap: 10px;
+padding: 8px;
+}
+.bottom{
+grid-template-columns: 1fr;
+gap: 6px;
+padding: 4px 6px 6px;
+}
+#currentCover{
+width: 44px;
+height: 44px;
+}
+#likeCurrent{
+margin-left: auto;
+}
+.volume{
+display: none;
+}
+.icons{
+gap: 14px;
+}
+.small{
+padding: 11px;
+}
+#masterPlay{
+width: 46px;
+height: 46px;
+}
+}
 
-
-
-
-
-
-
-
-
+@media (prefers-reduced-motion: reduce){
+*{
+transition: none !important;
+animation: none !important;
+}
+}
