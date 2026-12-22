@@ -239,6 +239,12 @@ emptyMsg.innerText=onlyLiked && !text ? "No liked songs yet" : "No songs found";
 audioElement.addEventListener("play",refresh);
 audioElement.addEventListener("pause",refresh);
 audioElement.addEventListener("volumechange",refresh);
+audioElement.addEventListener("emptied",()=>{
+totalTime.innerText="0:00";
+currentTime.innerText="0:00";
+progressbar.value=0;
+progressbar.style.setProperty("--fill","0%");
+})
 audioElement.addEventListener("loadedmetadata",()=>{
 totalTime.innerText=formatTime(audioElement.duration);
 })
