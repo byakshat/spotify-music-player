@@ -138,7 +138,9 @@ let shuffle=false;
 let repeat="off";
 let seeking=false;
 let liked=[];
-let onlyLiked=false;
+let view="all";
+let recent=[];
+let speeds=[1,1.25,1.5,0.75];
 let heroPlay=document.getElementById("heroPlay");
 let heroPlayPath=document.getElementById("heroPlayPath");
 let currentartist=document.getElementById("currentartist");
@@ -155,7 +157,12 @@ let likeCurrent=document.getElementById("likeCurrent");
 let search=document.getElementById("search");
 let showAll=document.getElementById("showAll");
 let showLiked=document.getElementById("showLiked");
+let showRecent=document.getElementById("showRecent");
 let emptyMsg=document.getElementById("emptyMsg");
+let songCount=document.getElementById("songCount");
+let addSongs=document.getElementById("addSongs");
+let speedBtn=document.getElementById("speed");
+let nowPlaying=document.getElementById("nowPlaying");
 
 // localStorage can be blocked (private mode), the player should still work then
 const load=(key,fallback)=>{
@@ -204,6 +211,10 @@ shuffleBtn.classList.toggle("on",shuffle);
 repeatBtn.classList.toggle("on",repeat!=="off");
 repeatBtn.setAttribute("aria-label","Repeat "+repeat);
 repeatOne.hidden=repeat!=="one";
+document.getElementById("npCover").src=song.coverPath;
+document.getElementById("npName").innerText=song.songName;
+document.getElementById("npArtist").innerText=song.artist;
+document.getElementById("npNext").innerText=shuffle ? "Up next: shuffle is on" : "Up next: "+songs[(songIndex+1)%songs.length].songName;
 volumeWaves.style.display=audioElement.muted || audioElement.volume===0 ? "none" : "";
 save("songIndex",songIndex);
 }
@@ -228,15 +239,76 @@ const filterSongs=()=>{
 let text=search.value.trim().toLowerCase();
 let shown=0;
 songitems.forEach((element,i)=>{
+let file=songs[i].filePath;
 let matches=(songs[i].songName+" "+songs[i].artist).toLowerCase().includes(text);
-element.hidden=!matches || (onlyLiked && !liked.includes(songs[i].filePath));
+if(view==="liked" && !liked.includes(file)) matches=false;
+if(view==="recent" && !recent.includes(file)) matches=false;
+element.hidden=!matches;
+// in Recent the last played song comes first, the HTML order itself is not touched
+element.style.order=view==="recent" ? recent.indexOf(file) : "";
 if(!element.hidden) shown++;
 })
 emptyMsg.hidden=shown>0;
-emptyMsg.innerText=onlyLiked && !text ? "No liked songs yet" : "No songs found";
+if(text) emptyMsg.innerText="No songs found";
+else if(view==="liked") emptyMsg.innerText="No liked songs yet";
+else if(view==="recent") emptyMsg.innerText="Nothing played yet";
+else emptyMsg.innerText="No songs found";
+}
+
+const setView=(name,button)=>{
+view=name;
+[showAll,showLiked,showRecent].forEach((b)=>b.classList.toggle("active",b===button));
+document.body.classList.remove("np-open");
+nowPlaying.hidden=true;
+filterSongs();
+}
+
+const playFromList=(index)=>{
+if(index===songIndex){
+masterPlay.click();
+return;
+}
+songIndex=index;
+audioElement.src=songs[index].filePath;
+audioElement.play();
+}
+
+const localCover="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#282828"/><path d="M10 7v7.2a2.3 2.3 0 1 0 1.5 2.1V9.6l4-1v4.1a2.3 2.3 0 1 0 1.5 2.1V6z" fill="#b3b3b3"/></svg>');
+
+// songs picked from the device play straight from the file, nothing is uploaded anywhere
+const addLocalSong=(file)=>{
+let song={songName:file.name.replace(/\.[^.]+$/,""),artist:"From your device",filePath:URL.createObjectURL(file),coverPath:localCover};
+let index=songs.length;
+let row=songitems[0].cloneNode(true);
+row.classList.remove("active","playing");
+row.hidden=false;
+row.style.order="";
+row.querySelector(".n").innerText=index+1;
+row.querySelector("img").src=song.coverPath;
+row.querySelector(".songName").innerText=song.songName;
+row.querySelector(".artist").innerText=song.artist;
+row.querySelector(".timestamp").innerText="";
+row.querySelector(".likeBtn").classList.remove("liked");
+row.addEventListener("click",(e)=>{
+if(e.target.closest(".likeBtn")) toggleLike(index);
+else playFromList(index);
+})
+let meta=new Audio(song.filePath);
+meta.addEventListener("loadedmetadata",()=>{
+row.querySelector(".timestamp").innerText=formatTime(meta.duration);
+})
+songs.push(song);
+songitems.push(row);
+document.querySelector(".songitemcontainer").appendChild(row);
 }
 
 audioElement.addEventListener("play",refresh);
+audioElement.addEventListener("play",()=>{
+let file=songs[songIndex].filePath;
+recent=[file,...recent.filter((f)=>f!==file)].slice(0,20);
+save("recent",recent);
+if(view==="recent") filterSongs();
+})
 audioElement.addEventListener("pause",refresh);
 audioElement.addEventListener("volumechange",refresh);
 audioElement.addEventListener("emptied",()=>{
@@ -297,17 +369,34 @@ audioElement.muted=!audioElement.muted;
 volumebar.addEventListener("input",()=>setVolume(Number(volumebar.value)));
 
 search.addEventListener("input",filterSongs);
-showAll.addEventListener("click",()=>{
-onlyLiked=false;
-showAll.classList.add("active");
-showLiked.classList.remove("active");
-filterSongs();
+showAll.addEventListener("click",()=>setView("all",showAll));
+showLiked.addEventListener("click",()=>setView("liked",showLiked));
+showRecent.addEventListener("click",()=>setView("recent",showRecent));
+
+document.getElementById("addSongsBtn").addEventListener("click",()=>addSongs.click());
+addSongs.addEventListener("change",()=>{
+Array.from(addSongs.files).forEach(addLocalSong);
+addSongs.value="";
+songCount.innerText=songs.length+" songs";
+setView("all",showAll);
+refresh();
 })
-showLiked.addEventListener("click",()=>{
-onlyLiked=true;
-showLiked.classList.add("active");
-showAll.classList.remove("active");
-filterSongs();
+
+speedBtn.addEventListener("click",()=>{
+let rate=speeds[(speeds.indexOf(audioElement.defaultPlaybackRate)+1)%speeds.length];
+// defaultPlaybackRate keeps the speed when the next song loads
+audioElement.defaultPlaybackRate=rate;
+audioElement.playbackRate=rate;
+speedBtn.innerText=rate+"x";
+})
+
+document.getElementById("openNowPlaying").addEventListener("click",()=>{
+nowPlaying.hidden=!nowPlaying.hidden;
+document.body.classList.toggle("np-open",!nowPlaying.hidden);
+})
+document.getElementById("closeNowPlaying").addEventListener("click",()=>{
+nowPlaying.hidden=true;
+document.body.classList.remove("np-open");
 })
 
 document.addEventListener("keydown",(e)=>{
@@ -338,6 +427,7 @@ else if(key==="m") audioElement.muted=!audioElement.muted;
 
 // start from what was saved last time
 liked=load("liked",[]);
+recent=load("recent",[]);
 shuffle=load("shuffle",false);
 repeat=load("repeat","off");
 songIndex=load("songIndex",0);

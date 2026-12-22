@@ -22,6 +22,7 @@
         <div class="tabs">
             <button type="button" class="navbtn active" id="showAll">Home</button>
             <button type="button" class="navbtn" id="showLiked">Liked</button>
+            <button type="button" class="navbtn" id="showRecent">Recent</button>
         </div>
 
         <label class="searchbox">
@@ -38,13 +39,17 @@
         <header class="hero">
             <span class="label">Playlist</span>
             <h1>Best of NCS</h1>
-            <p>No Copyright Sounds · 6 songs</p>
+            <p>No Copyright Sounds · <span id="songCount">6 songs</span></p>
 
-            <button type="button" id="heroPlay" aria-label="Play">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-                    <path id="heroPlayPath" d="M8 5v14l11-7z" />
-                </svg>
-            </button>
+            <div class="heroactions">
+                <button type="button" id="heroPlay" aria-label="Play">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                        <path id="heroPlayPath" d="M8 5v14l11-7z" />
+                    </svg>
+                </button>
+                <button type="button" id="addSongsBtn">+ Add your songs</button>
+                <input type="file" id="addSongs" accept="audio/*" multiple hidden>
+            </div>
         </header>
 
         <div class="listhead" aria-hidden="true">
@@ -184,12 +189,20 @@
         </div>
         <p id="emptyMsg" hidden>No songs found</p>
 
+        <section id="nowPlaying" hidden>
+            <button type="button" id="closeNowPlaying">Back to songs</button>
+            <img src="10.jpg" alt="" id="npCover">
+            <h2 id="npName"></h2>
+            <p id="npArtist"></p>
+            <p id="npNext"></p>
+        </section>
+
     </main>
 
     <footer class="bottom">
 
         <div class="songinfo">
-            <img src="10.jpg" alt="" id="currentCover">
+            <button type="button" id="openNowPlaying" aria-label="Open now playing"><img src="10.jpg" alt="" id="currentCover"></button>
             <div class="names">
                 <span id="currentsongname"></span>
                 <span id="currentartist"></span>
@@ -200,6 +213,7 @@
                     <path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5c0 5.1-7 9.5-7 9.5z" />
                 </svg>
             </button>
+            <button type="button" id="speed" class="small" aria-label="Playback speed">1x</button>
         </div>
 
         <div class="center">
